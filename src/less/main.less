@@ -1,0 +1,963 @@
+body {
+  margin: 0;
+  font-family: 'Nunito', sans-serif;
+}
+
+.site {
+  /* Header */
+  &__header {
+    padding: 24px;
+    max-height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #FF8F50;
+
+    &.hide {
+      display: none;
+    }
+    
+    &-logo {
+      width: 108.53px;
+      height: 24px;
+    }
+
+    &-menu-button {
+      &-icon {
+        width: 32px;
+        height: 32px;
+        display: block;
+      }
+
+      &--small {
+        display: inline-block;
+        background: transparent;
+        border: none;
+        padding: 0;
+        cursor: pointer;
+      }
+      
+      &--large {
+        display: none;
+        background-color: #622F60;
+        padding: 10px 40px;
+        font-size: 16px;
+        line-height: 24px;
+        color: #FFFFFF;
+        border-radius: 208px;
+        font-family: 'Nunito', sans-serif;
+        cursor: pointer;
+      }
+    }
+
+    .header__menu {
+      display: none;
+
+      &-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        gap: 24px;
+      }
+
+      &-item {
+      position: relative;
+      display: flex;
+      align-items: center;
+
+      &.active {
+        .header__menu-link {
+          color: #FF8F50;
+        }
+
+        &::before {
+          filter: invert(27%) sepia(150%) saturate(954%) hue-rotate(10deg) brightness(128%) contrast(115%)
+        }
+      }
+
+      &--aventura {
+        &::before {
+          content: '';
+          display: inline-block;
+          width: 24px;
+          height: 24px;
+          background-image: url('../../../assets/icons/menu_aventura.png');
+          background-size: contain;
+          background-repeat: no-repeat;
+        }
+      }
+
+      &--destinos {
+        &::before {
+          content: '';
+          display: inline-block;
+          width: 24px;
+          height: 24px;
+          background-image: url('../../../assets/icons/menu_destinos.png');
+          background-size: contain;
+          background-repeat: no-repeat;
+        }
+      }
+
+      &--alojamiento {
+        &::before {
+          content: '';
+          display: inline-block;
+          width: 24px;
+          height: 24px;
+          background-image: url('../../../assets/icons/menu_alojamiento.png');
+          background-size: contain;
+          background-repeat: no-repeat;
+        }
+      }
+      }
+
+      &-link {
+        font-size: 16px;
+        line-height: 20px;
+        color: #342E34;
+        text-decoration: none;
+        font-weight: 700;
+        margin-left: 6px;
+      }
+    }
+  }
+
+  /* Main content */
+  &__main {
+    &.hide {
+      display: none;
+    }
+
+    .carousel {
+      position: relative;
+      width: 100%;
+      height: 400px;
+      max-height: 400px;
+      margin: auto;
+      overflow: hidden;
+
+      &__track {
+        display: flex;
+        transition: transform 0.3s ease-in-out;
+        height: 400px;
+        max-height: 400px;
+
+        .carousel__img {
+          width: 100%;
+          flex-shrink: 0;
+        }
+      }
+
+      &__info {
+        position: absolute;
+        top: 42%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        text-align: center;
+        width: 70%;
+
+        &--title {
+          font-size: 32px;
+          line-height: 36px;
+          letter-spacing: 0;
+          font-weight: 700;
+          color: #fff;
+          font-family: 'Syne', sans-serif;
+        }
+
+        &--subtitle {
+          font-size: 24px;
+          line-height: 28px;
+          letter-spacing: 0;
+          font-weight: 500;
+          color: #fff;
+        }
+      }
+
+      .carousel__pending {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: absolute;
+        top: 24px;
+        left: 24px;
+
+        &--title {
+          background-color: #C14D8A;
+          border-radius: 8px;
+          padding: 6px 16px;
+          font-size: 24px;
+          line-height: 28px;
+          letter-spacing: 0;
+          font-weight: 700;
+          color: #FFFFFF;
+          width: max-content;
+          margin: 0;
+          text-transform: uppercase;
+          font-family: 'Poppins', sans-serif;
+        }
+
+        &--line {
+          width: 57px;
+          height: 2px;
+          background-color: #C14D8A;
+          transform: rotate(90deg);
+          position: absolute;
+          bottom: -74%;
+          left: 0%;
+        }
+
+        &--circle {
+          width: 31px;
+          height: 31px;
+          border-radius: 50%;
+          position: absolute;
+          bottom: -218%;
+          background-color: #765158a6;
+          left: 5%;
+
+          &::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background-color: #C14D8A;
+            transform: translate(-50%, -50%);
+          }
+        }
+      }
+
+      &__more {
+        position: absolute;
+        bottom: 16%;
+        left: 50%;
+        transform: translateX(-50%);
+        border-radius: 50px;
+        border: 1px solid #FF8F50;
+        background-color: #FF8F50;
+        padding: 16px 48px;
+        height: 56px;
+        max-height: 56px;
+        display: flex;
+        align-items: center;
+        color: #4E250E;
+        font-size: 20px;
+        line-height: 24px;
+        letter-spacing: 0;
+        font-weight: 600;
+        width: max-content;
+        cursor: pointer;
+      }
+
+      &__btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background-color: #cdbccc;
+        border: none;
+        padding: 8px 10px;
+        cursor: pointer;
+        z-index: 2;
+        width: 40px;
+        height: 40px;
+        border-radius: 2px;
+
+        img {
+          display: block;
+          width: 8px;
+          height: 13px;
+        }
+
+        &--prev {
+          left: 0;
+        }
+
+        &--next {
+          right: 0;
+        }
+      }
+
+      &__indicators {
+        position: absolute;
+        bottom: 16px;
+        width: 100%;
+        text-align: center;
+
+        .carousel__dot {
+          display: inline-block;
+          width: 10px;
+          height: 10px;
+          margin: 0 4px;
+          background-color: #ccc;
+          border-radius: 50%;
+          cursor: pointer;
+          border: 1px solid #fff;
+
+          &--active {
+            background-color: #FF8F50;
+          }
+        }
+      }
+    }
+
+    .main-info {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+
+      .info {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        padding: 36px;
+
+        &__title {
+          font-size: 30px;
+          line-height: 32px;
+          font-weight: 700;
+          letter-spacing: 0;
+          color: #2F222F;
+          margin: 0;
+          text-align: center;
+          font-family: 'Syne', sans-serif;
+        }
+
+        &__description {
+          font-size: 20px;
+          line-height: 24px;
+          font-weight: 400;
+          color: #6B7D8D;
+          text-align: center;
+          margin: 0;
+        }
+      }
+
+      .filters-button {
+        display: flex;
+        align-items: center;
+        font-size: 20px;
+        font-weight: 600;
+        line-height: 24px;
+        letter-spacing: 0;
+        max-height: 40px;
+        background-color: #FAF7F5;
+        border: 1px solid #EFEBED;
+        border-radius: 16px;
+        padding: 8px 14px;
+        margin-bottom: 24px;
+        font-family: 'Nunito', sans-serif;
+        cursor: pointer;
+
+        &::before {
+          content: '';
+          background-image: url(../../../assets/icons/filter.png);
+          height: 24px;
+          width: 24px;
+          display: inline-block;
+          background-size: cover;
+          margin-right: 6px;
+        }
+      }
+
+      .content {
+        display: flex;
+
+        .sidebar {
+          display: none;
+          
+          &.active {
+            display: block;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1000;
+          }
+          
+          .filters {
+            border-radius: 0;
+            background-color: #FBF6F4;
+            height: 100%;
+
+            &__title {
+              padding: 24px;
+              font-size: 18px;
+              line-height: 24px;
+              font-weight: 700;
+              margin: 0;
+              text-align: left;
+              border-bottom: 1px solid #E0D9E0;
+              font-family: 'Syne', sans-serif;
+              position: relative;
+
+              
+            }
+
+            &__close {
+              &::after {
+                content: '✕';
+                font-size: 18px;
+                font-weight: 700;
+                position: absolute;
+                top: 50%;
+                right: 28px;
+                transform: translateY(-50%);
+                cursor: pointer;
+              }
+            }
+
+            &__form {
+              padding: 12px 24px 32px 24px;
+
+              .filters__item {
+                margin-bottom: 8px;
+
+                 &-content {
+                  display: none;
+
+                  &.show {
+                    display: block;
+                  }
+
+                  .filters__option {
+                    display: flex;
+                    align-items: center;
+                    padding: 16px 0;
+
+                    &-info-wrapper {
+                      position: relative;
+                      display: inline-flex;
+                      align-items: center;
+                      margin-left: 10px;
+
+                      &:hover .filters__option-tooltip {
+                        display: block;
+                      }
+                    }
+
+                    &-info {
+                      width: 16px;
+                      height: 24px;
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+                      cursor: pointer;
+
+                      img {
+                        width: 16px;
+                        height: 16px;
+                        display: block;
+                      }
+                    }
+
+                    &-tooltip {
+                      display: none;
+                      position: absolute;
+                      background-color: #fff;
+                      padding: 6px 10px;
+                      border-radius: 4px;
+                      font-size: 14px;
+                      line-height: 16px;
+                      font-weight: 500;
+                      white-space: nowrap;
+                      z-index: 10;
+                      bottom: 100%;
+                      left: 50%;
+                      transform: translateX(-50%) translateY(-6px);
+                      box-shadow: 0px 4px 8px 0px #00000033;
+                      color: #342E34;
+
+                      &::after {
+                        content: '';
+                        position: absolute;
+                        top: 100%;
+                        left: 50%;
+                        transform: translateX(-50%);
+                        border-left: 6px solid transparent;
+                        border-right: 6px solid transparent;
+                        border-top: 6px solid #fff;
+                      }
+                    }
+                  }
+
+                  button.filters__more {
+                    background-color: transparent;
+                    border: none;
+                    font-size: 14px;
+                    line-height: 20px;
+                    color: #622F60;
+                    font-weight: 600;
+                    text-decoration: underline;
+                    padding: 16px 0;
+                    cursor: pointer;
+                  }
+                }
+
+                &-toggle {
+                  height: 48px;
+                  max-height: 48px;
+                  display: flex;
+                  align-items: center;
+                  border: none;
+                  background-color: transparent;
+                  padding: 0;
+                  color: #342E34;
+                  font-size: 16px;
+                  line-height: 20px;
+                  font-weight: 600;
+                  margin: 0;
+                  width: 100%;
+                  position: relative;
+                  cursor: pointer;
+
+                  &.active {
+                    color: #B85C28;
+
+                    &:after {
+                      transform: rotate(90deg);
+                    }
+
+                    &:after,
+                    &:before {
+                      filter: invert(32%) sepia(90%) saturate(1200%) hue-rotate(5deg) brightness(85%) contrast(90%);
+                    }
+                  }
+
+                  &--destinos,
+                  &--aventura,
+                  &--alojamiento, 
+                  &--precio {
+                    &:after {
+                      content: '';
+                      background-image: url(../../../assets/icons/chevron-right.png);
+                      height: 24px;
+                      width: 24px;
+                      display: inline-block;
+                      background-repeat: no-repeat;
+                      background-size: contain;
+                      position: absolute;
+                      right: 0;
+                    }
+                  }
+
+                  &--destinos {
+                    &:before {
+                      content: '';
+                      background-image: url(../../../assets/icons/destinos.png);
+                      height: 24px;
+                      width: 24px;
+                      display: inline-block;
+                      background-repeat: no-repeat;
+                      background-size: contain;
+                      margin-right: 10px;
+                    }
+                  }
+
+                  &--aventura {
+                    &:before {
+                      content: '';
+                      background-image: url(../../../assets/icons/aventura.png);
+                      height: 24px;
+                      width: 24px;
+                      display: inline-block;
+                      background-repeat: no-repeat;
+                      background-size: contain;
+                      margin-right: 10px;
+                      filter: invert(20%) sepia(5%) saturate(10%) hue-rotate(0deg) brightness(35%) contrast(90%);
+                    }
+                  }
+
+                  &--alojamiento {
+                    &:before {
+                      content: '';
+                      background-image: url(../../../assets/icons/alojamiento.svg);
+                      height: 24px;
+                      width: 24px;
+                      display: inline-block;
+                      background-repeat: no-repeat;
+                      background-size: contain;
+                      margin-right: 10px;
+                    }
+                  }
+
+                  &--precio {
+                    margin-bottom: 8px;
+
+                    &:before {
+                      content: '';
+                      background-image: url(../../../assets/icons/precio.svg);
+                      height: 24px;
+                      width: 24px;
+                      display: inline-block;
+                      background-repeat: no-repeat;
+                      background-size: contain;
+                      margin-right: 10px;
+                      filter: invert(20%) sepia(5%) saturate(10%) hue-rotate(0deg) brightness(35%) contrast(90%);
+                    } 
+                  }
+
+                  &--precio ~ .filters__item-content {                    
+                    .filters__option {
+                      display: flex;
+                      flex-direction: column;
+                      gap: 16px;
+                      padding: 0;
+
+                      &-input {
+                        position: relative;
+
+                        &:before {
+                          content: '';
+                          background-image: url(../../../assets/icons/price.png);
+                          height: 18px;
+                          width: 18px;
+                          display: inline-block;
+                          background-repeat: no-repeat;
+                          background-size: contain;
+                          margin-right: 7px;
+                          position: absolute;
+                          top: 16px;
+                          left: 16px;
+                        }
+
+                        .filters__option-field {
+                          padding: 16px 12px 16px 41px;
+                          border-radius: 208px;
+                          border: 1px solid #622F60;   
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+
+        .travel-list {
+          width: 100%;
+          box-sizing: border-box;
+          padding: 0 16px;
+
+          &__group {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 32px;
+          }
+
+          &__region {
+            font-size: 20px;
+            font-weight: 700;
+            margin: 0 0 10px 0;
+            font-family: 'Syne', sans-serif;
+          }
+
+          &__cards {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+
+            .travel-card {
+              box-shadow: 0px 4px 8px 0px hsla(0, 0%, 0%, 0.2);
+              border-radius: 16px;
+
+              &__image-wrapper {
+                position: relative;
+                width: 100%;
+                height: auto;
+
+                .travel-card__image {
+                  width: 100%;
+                  height: auto;
+                  border-top-left-radius: 16px;
+                  border-top-right-radius: 16px;
+                  object-fit: cover;
+                  display: block;
+                }
+
+                .travel-card__circuits {
+                  border-radius: 40px;
+                  background-color: #FF8F50;
+                  font-size: 12px;
+                  line-height: 16px;
+                  font-weight: 800;
+                  color: #342E34;
+                  width: fit-content;
+                  height: 16px;
+                  padding: 4px 12px;
+                  position: absolute;
+                  top: 8px;
+                  right: 16px;
+                }
+              }
+
+              &__description {
+                padding: 16px 8px;
+
+                .travel-card__destination {
+                  font-size: 14px;
+                  line-height: 18px;
+                  font-weight: 700;
+                  color: #622F60;
+                  margin: 0 0 6px 0;
+                  font-family: 'Syne', sans-serif;
+                }
+
+                .travel-card__duration {
+                  font-size: 14px;
+                  line-height: 18px;
+                  font-weight: 500;
+                  color: #342E34;
+                }
+
+                .travel-card__subtitle {
+                  margin: 0;
+                }
+              }
+
+              &__actions {
+                display: flex;
+                flex-direction: column;
+                padding: 16px 8px;
+                background-color: #FBF6F4;
+                border-bottom-left-radius: 16px;
+                border-bottom-right-radius: 16px;
+
+                .travel-card__details-wrapper {
+                  height: 40px;
+                  display: flex;
+                  justify-content: space-between;
+                  align-items: flex-end;
+                  margin-bottom: 10px;
+
+                  .travel-card__details {
+                    border: none;
+                    background: transparent;
+                    text-decoration: underline;
+                    color: #622F60;
+                    font-size: 14px;
+                    line-height: 16px;
+                    font-weight: 600;
+                    padding: 0;
+                    cursor: pointer;
+
+                    &::after {
+                      content: '';
+                      background-image: url(../../../assets/icons/arrow-down.png);
+                      height: 5px;
+                      width: 8px;
+                      display: inline-block;
+                      margin-left: 6px;
+                      background-repeat: no-repeat;
+                      background-size: contain;
+                    }
+                  }
+
+                  .travel-card__price {
+                    margin: 0;
+                    display: flex;
+                    flex-direction: column;
+                    width: 91px;
+                    justify-content: space-between;
+                    font-size: 12px;
+                    line-height: 16px;
+                    font-weight: 500;
+                    color: #342E34;
+
+                    &--detail {
+                      font-size: 22px;
+                      line-height: 24px;
+                      font-weight: 700;
+                    }
+                  }
+                }
+
+                .travel-card__book {
+                  border: 1px solid #622F60;
+                  border-radius: 208px;
+                  height: 40px;
+                  width: 100%;
+                  padding: 0;
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                  font-size: 16px;
+                  line-height: 24px;
+                  font-weight: 600;
+                  color: #622F60;
+                  background: #fff;
+                  cursor: pointer;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  /* Footer */
+  &__footer {
+
+    &.hide {
+      display: none;
+    }
+
+    &-logo {
+        height: 128px;
+        max-height: 128px;
+        width: 100%;
+        padding: 48px 32px;
+        box-sizing: border-box;
+        background-color: #FAF7F5;
+        border-top: 1px solid #622F6029;
+        display: flex;
+        justify-self: flex-start;
+
+      img {
+        display: block;
+        object-fit: contain;
+        height: 32px;
+        max-height: 32px;
+        max-width: 100%;
+      }
+    }
+
+    &-copyright {
+      padding: 16px;
+      background-color: #E0D9E0;
+      height: 52px;
+      max-height: 52px;
+      font-size: 14px;
+      line-height: 20px;
+      color: #622F60;
+      font-weight: 700;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0;
+    }
+  }
+}
+
+/* Prices detail */
+.price-detail {
+  background-color: #fff;
+  display: none;
+
+  &.show {
+    z-index: 1000;
+  }
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #E0D9E0;
+    padding: 16px;
+    border-bottom: 1px solid #E0D9E0;
+  }
+
+  &__title {
+    font-size: 18px;
+    line-height: 24px;
+    font-weight: 700;
+    color: #342E34;
+    margin: 0;
+  }
+
+  .popup__cerrar {
+    font-size: 24px;
+    cursor: pointer;
+    color: #342E34;
+    line-height: 24px;
+    width: 24px;
+    height: 24px;
+    font-weight: 700;
+    display: flex;
+    justify-content: center;
+  }
+
+  &__info {
+    padding: 24px 16px;
+  }
+
+  &__location {
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 24px;
+    color: #622F60;
+    margin: 0;
+    font-family: 'Syne', sans-serif;
+  }
+
+  &__duration {
+    font-weight: 500;
+    color: #342E34;
+    font-size: 18px;
+    line-height: 24px;
+  }
+
+  &__items-list {
+    list-style: none;
+    padding: 0 16px;
+    margin: 0;
+  }
+
+  &__item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+
+  &__final-price {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 16px;
+  }
+
+  &__label {
+    font-size: 16px;
+    line-height: 20px;
+    color: #342E34;
+    font-weight: 500;
+
+    &--final {
+      font-weight: 700;
+      color: #342E34;
+      font-size: 18px;
+      line-height: 22px;
+    }
+  }
+
+  &__value {
+    font-weight: 700;
+    text-align: right;
+    font-size: 18px;
+    line-height: 20px;
+    color: #342E34;
+
+    &--final {
+      font-weight: 700;
+      font-size: 22px;
+      line-height: 24px;
+    }
+  }
+
+  &__separator {
+    border: none;
+    border-top: 1px solid #E0D9E0;
+    margin: 16px 0;
+  }
+}

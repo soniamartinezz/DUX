@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>waveless</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400..800&display=swap" rel="stylesheet">  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Syne:wght@400..800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./src/dist/css/main.css">
+  <link rel="stylesheet" href="./src/dist/css/responsive.css">
+</head>
+<body>
+  
+  <!-- Header -->
+  <header class="site__header" role="banner">
+    <img src="./assets/img/logo.png" alt="Waveless" class="site__header-logo">
+    
+    <!-- Menu -->
+    <nav class="header__menu" aria-label="Menú principal">
+      <ul class="header__menu-list">
+        <li class="header__menu-item header__menu-item--aventura">
+          <a href="#aventura" class="header__menu-link">Aventura</a>
+        </li>
+        <li class="header__menu-item header__menu-item--destinos">
+          <a href="#destinos" class="header__menu-link">Destinos</a>
+        </li>
+        <li class="header__menu-item header__menu-item--alojamiento">
+          <a href="#alojamiento" class="header__menu-link">Alojamiento</a>
+        </li>
+        <li class="header__menu-item">
+          <a href="#contacto" class="header__menu-link">Sobre nosotros</a>
+        </li>
+      </ul>
+    </nav>
+
+    <button class="site__header-menu-button--small" aria-label="Abrir menú principal">
+      <img src="./assets/icons/burgerMenu.png" alt="" class="site__header-menu-button-icon">
+    </button>
+    <button class="site__header-menu-button--large" aria-label="Botón para hacer una reserva">Reserva</button>
+  </header>
+
+  <!-- Main content -->
+  <main class="site__main" aria-label="Contenido principal del sitio">
+    <!-- Carousel -->
+    <section class="carousel" aria-label="Galería de imágenes">
+     <div class="carousel__track">
+        <img src="./assets/img/carousel-1.jpg" alt="Asia" class="carousel__img carousel__img--active">
+        <img src="./assets/img/carousel-2.jpg" alt="Australia" class="carousel__img">
+        <img src="./assets/img/carousel-3.jpg" alt="Europa" class="carousel__img">
+      </div>
+
+      <div class="carousel__info">
+        <h2 class="carousel__info--title">Ruta por Australia</h2>
+        <h3 class="carousel__info--subtitle">Si te va la aventura, no te lo puedes perder</h3>
+      </div>
+
+      <div class="carousel__pending">
+          <h4 class="carousel__pending--title">Pending approval</h4>
+          <div class="carousel__pending--line"></div>
+          <div class="carousel__pending--circle"></div>
+        </div>
+
+      <button class="carousel__more" aria-label="Más información sobre viajes">Más información</button>
+
+      <button class="carousel__btn carousel__btn--prev" aria-label="Imagen anterior">
+        <img src="./assets/icons/arrow-left.png" alt="">
+      </button>
+      <button class="carousel__btn carousel__btn--next" aria-label="Siguiente imagen">
+        <img src="./assets/icons/arrow-right.png" alt="">
+      </button>
+
+      <div class="carousel__indicators">
+        <span class="carousel__dot carousel__dot--active" data-slide="0"></span>
+        <span class="carousel__dot" data-slide="1"></span>
+        <span class="carousel__dot" data-slide="2"></span>
+      </div>
+    </section>
+
+    <!-- Main content -->
+    <div class="main-info" aria-labelledby="main-info-title">
+      <!-- Principal info-->
+      <section class="info">
+        <h1 class="info__title" id="main-info-section-title">
+          Vive tus propias aventuras
+        </h1>
+        <p class="info__description">
+          Para los que les gusta explorar y conocer mundo sin complejos
+        </p>
+      </section>
+
+      <button type="button" class="filters-button" aria-label="Ver todos los filtros">Ver filtros</button>
+
+      <div class="content">
+        <!-- Filters -->
+        <aside class="sidebar">
+          <section class="filters" aria-label="Filtros de búsqueda">
+            <h2 class="filters__title">Filtrar mi búsqueda <span class="filters__close"></span></h2>
+
+            <form class="filters__form">
+
+              <!-- Filter 1 -->
+              <div class="filters__item">
+                <button type="button" class="filters__item-toggle filters__item-toggle--destinos" aria-label="Filtro de destinos">
+                  Destinos
+                </button>
+                <div class="filters__item-content">
+                  <div class="filters__option">
+                    <label class="filters__option-label">
+                      <input type="checkbox" name="asia" class="filters__option-checkbox">
+                      Asia
+                    </label>
+                    <span class="filters__option-info-wrapper">
+                      <span class="filters__option-info" aria-describedby="tooltip-asia">
+                        <img src="./assets/icons/info.png" alt="info" />
+                      </span>
+                      <span class="filters__option-tooltip" id="tooltip-asia">
+                        Lorem ipsum
+                      </span>
+                    </span>
+                  </div>
+
+                  <div class="filters__option">
+                    <label class="filters__option-label">
+                      <input type="checkbox" name="africa" class="filters__option-checkbox">
+                      África
+                    </label>
+                    <span class="filters__option-info-wrapper">
+                      <span class="filters__option-info" aria-describedby="tooltip-asia">
+                        <img src="./assets/icons/info.png" alt="info" />
+                      </span>
+                      <span class="filters__option-tooltip" id="tooltip-asia">
+                        Lorem ipsum
+                      </span>
+                    </span>
+                  </div>
+
+                  <div class="filters__option">
+                    <label class="filters__option-label">
+                      <input type="checkbox" name="europa" class="filters__option-checkbox">
+                      Europa
+                    </label>
+                    <span class="filters__option-info-wrapper">
+                      <span class="filters__option-info" aria-describedby="tooltip-asia">
+                        <img src="./assets/icons/info.png" alt="info" />
+                      </span>
+                      <span class="filters__option-tooltip" id="tooltip-asia">
+                        Lorem ipsum
+                      </span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Filter 2 -->
+              <div class="filters__item">
+                <button type="button" class="filters__item-toggle filters__item-toggle--aventura" aria-label="Filtro de aventuras">
+                  Aventura
+                </button>
+                <div class="filters__item-content">
+                  <div class="filters__option">
+                    <label class="filters__option-label">
+                      <input type="checkbox" name="surf" class="filters__option-checkbox">
+                      Quads
+                    </label>
+                    <span class="filters__option-info-wrapper">
+                      <span class="filters__option-info" aria-describedby="tooltip-asia">
+                        <img src="./assets/icons/info.png" alt="info" />
+                      </span>
+                      <span class="filters__option-tooltip" id="tooltip-asia">
+                        Lorem ipsum
+                      </span>
+                    </span>
+                  </div>
+                  <div class="filters__option">
+                    <label class="filters__option-label">
+                      <input type="checkbox" name="parapente" class="filters__option-checkbox">
+                      Parapente
+                    </label>
+                    <span class="filters__option-info-wrapper">
+                      <span class="filters__option-info" aria-describedby="tooltip-asia">
+                        <img src="./assets/icons/info.png" alt="info" />
+                      </span>
+                      <span class="filters__option-tooltip" id="tooltip-asia">
+                        Lorem ipsum
+                      </span>
+                    </span>
+                  </div>
+
+                  <div class="filters__option">
+                    <label class="filters__option-label">
+                      <input type="checkbox" name="rafting" class="filters__option-checkbox">
+                      Rafting
+                    </label>
+                    <span class="filters__option-info-wrapper">
+                      <span class="filters__option-info" aria-describedby="tooltip-asia">
+                        <img src="./assets/icons/info.png" alt="info" />
+                      </span>
+                      <span class="filters__option-tooltip" id="tooltip-asia">
+                        Lorem ipsum
+                      </span>
+                    </span>
+                  </div>
+
+                  <div class="filters__option">
+                    <label class="filters__option-label">
+                      <input type="checkbox" name="explora" class="filters__option-checkbox">
+                      Explora
+                    </label>
+                    <span class="filters__option-info-wrapper">
+                      <span class="filters__option-info" aria-describedby="tooltip-asia">
+                        <img src="./assets/icons/info.png" alt="info" />
+                      </span>
+                      <span class="filters__option-tooltip" id="tooltip-asia">
+                        Lorem ipsum
+                      </span>
+                    </span>
+                  </div>
+                  
+                  <div class="filters__option">
+                    <label class="filters__option-label">
+                      <input type="checkbox" name="buceo" class="filters__option-checkbox">
+                      Buceo
+                    </label>
+                    <span class="filters__option-info-wrapper">
+                      <span class="filters__option-info" aria-describedby="tooltip-asia">
+                        <img src="./assets/icons/info.png" alt="info" />
+                      </span>
+                      <span class="filters__option-tooltip" id="tooltip-asia">
+                        Lorem ipsum
+                      </span>
+                    </span>
+                  </div>
+
+                  <div class="filters__option">
+                    <label class="filters__option-label">
+                      <input type="checkbox" name="paracaidas" class="filters__option-checkbox">
+                      Paracaídas
+                    </label>
+                    <span class="filters__option-info-wrapper">
+                      <span class="filters__option-info" aria-describedby="tooltip-asia">
+                        <img src="./assets/icons/info.png" alt="info" />
+                      </span>
+                      <span class="filters__option-tooltip" id="tooltip-asia">
+                        Lorem ipsum
+                      </span>
+                    </span>
+                  </div>
+
+                  <div class="filters__option">
+                    <label class="filters__option-label">
+                      <input type="checkbox" name="snowboard" class="filters__option-checkbox">
+                      Snowboard
+                    </label>
+                    <span class="filters__option-info-wrapper">
+                      <span class="filters__option-info" aria-describedby="tooltip-asia">
+                        <img src="./assets/icons/info.png" alt="info" />
+                      </span>
+                      <span class="filters__option-tooltip" id="tooltip-asia">
+                        Lorem ipsum
+                      </span>
+                    </span>
+                  </div>
+
+                  <div class="filters__option">
+                    <label class="filters__option-label">
+                      <input type="checkbox" name="surf" class="filters__option-checkbox">
+                      Surf
+                    </label>
+                    <span class="filters__option-info-wrapper">
+                      <span class="filters__option-info" aria-describedby="tooltip-asia">
+                        <img src="./assets/icons/info.png" alt="info" />
+                      </span>
+                      <span class="filters__option-tooltip" id="tooltip-asia">
+                        Lorem ipsum
+                      </span>
+                    </span>
+                  </div>
+
+                  <button class="filters__more" aria-label="Ver 21 filtros más">Ver 21 más</button>
+                </div>
+              </div>
+
+              <!-- Filter 3 -->
+              <div class="filters__item">
+                <button type="button" class="filters__item-toggle filters__item-toggle--alojamiento" aria-label="Filtro de alojamientos">
+                  Alojamiento
+                </button>
+                <div class="filters__item-content">
+                  <div class="filters__option">
+                    <label class="filters__option-label">
+                      <input type="checkbox" name="hoteles" class="filters__option-checkbox">
+                      Hoteles
+                    </label>
+                    <span class="filters__option-info-wrapper">
+                      <span class="filters__option-info" aria-describedby="tooltip-asia">
+                        <img src="./assets/icons/info.png" alt="info" />
+                      </span>
+                      <span class="filters__option-tooltip" id="tooltip-asia">
+                        Lorem ipsum
+                      </span>
+                    </span>
+                  </div>
+
+                   <div class="filters__option">
+                    <label class="filters__option-label">
+                      <input type="checkbox" name="albergues" class="filters__option-checkbox">
+                      Albergues
+                    </label>
+                    <span class="filters__option-info-wrapper">
+                      <span class="filters__option-info" aria-describedby="tooltip-asia">
+                        <img src="./assets/icons/info.png" alt="info" />
+                      </span>
+                      <span class="filters__option-tooltip" id="tooltip-asia">
+                        Lorem ipsum
+                      </span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Filter 4 -->
+              <div class="filters__item">
+                <button type="button" class="filters__item-toggle filters__item-toggle--precio" aria-label="Filtro por precio">
+                  Precio
+                </button>
+                <div class="filters__item-content">
+                  <div class="filters__option">
+                    <div class="filters__option-input">
+                      <input type="number" name="minimo" class="filters__option-field" placeholder="Mínimo">
+                    </div>
+                    <div class="filters__option-input">
+                      <input type="number" name="maximo" class="filters__option-field" placeholder="Máximo">
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </form>
+          </section>
+
+        </aside>
+
+        <!-- Travel list -->
+        <section class="travel-list" aria-labelledby="travel-list-title">
+
+          <!-- Trip nº 1 -->
+          <div class="travel-list__group">
+            <h2 class="travel-list__region">Asia</h2>
+
+            <div class="travel-list__cards">
+              <article class="travel-card">
+                <div class="travel-card__image-wrapper">
+                  <img class="travel-card__image" src="./assets/img/marruecos.png" alt="Viaje Marruecos">
+                  <p class="travel-card__circuits">Quads</p>
+                </div>
+
+                <div class="travel-card__description">
+                  <h3 class="travel-card__destination">
+                    Marruecos, África <span class="travel-card__duration">9 días</span>
+                  </h3>
+                  <h4 class="travel-card__subtitle">Descubre Bangkok con Iberojet</h4>
+                </div>
+
+                <div class="travel-card__actions">
+                  <div class="travel-card__details-wrapper">
+                    <button class="travel-card__details" aria-label="Ver desglose de precios">Ver desglose</button>
+                    <p class="travel-card__price">
+                      From <span class="travel-card__price--detail">248,00 €</span>
+                    </p>
+                  </div>
+                  <button class="travel-card__book" aria-label="Resevar viaje">Reservar</button>
+                </div>
+              </article>
+
+              <article class="travel-card">
+                <div class="travel-card__image-wrapper">
+                  <img class="travel-card__image" src="./assets/img/marruecos-2.png" alt="Viaje Marruecos">
+                  <p class="travel-card__circuits">Quads</p>
+                </div>
+
+                <div class="travel-card__description">
+                  <h3 class="travel-card__destination">
+                    Marruecos, África <span class="travel-card__duration">9 días</span>
+                  </h3>
+                  <h4 class="travel-card__subtitle">Descubre Bangkok con Iberojet</h4>
+                </div>
+
+                <div class="travel-card__actions">
+                  <div class="travel-card__details-wrapper">
+                    <button class="travel-card__details" aria-label="Ver desglose de precios">Ver desglose</button>
+                    <p class="travel-card__price">
+                      From <span class="travel-card__price--detail">248,00 €</span>
+                    </p>
+                  </div>
+                  <button class="travel-card__book" aria-label="Reservar viaje">Reservar</button>
+                </div>
+              </article>
+
+              <article class="travel-card">
+                <div class="travel-card__image-wrapper">
+                  <img class="travel-card__image" src="./assets/img/marruecos-3.png" alt="Viaje Marruecos">
+                  <p class="travel-card__circuits">Quads</p>
+                </div>
+
+                <div class="travel-card__description">
+                  <h3 class="travel-card__destination">
+                    Marruecos, África <span class="travel-card__duration">9 días</span>
+                  </h3>
+                  <h4 class="travel-card__subtitle">Descubre Bangkok con Iberojet</h4>
+                </div>
+
+                <div class="travel-card__actions">
+                  <div class="travel-card__details-wrapper">
+                    <button class="travel-card__details" aria-label="Ver desglose de precios">Ver desglose</button>
+                    <p class="travel-card__price">
+                      From <span class="travel-card__price--detail">248,00 €</span>
+                    </p>
+                  </div>
+                  <button class="travel-card__book" aria-label="Reservar viaje">Reservar</button>
+                </div>
+              </article>
+            </div>
+          </div>
+          
+          <!-- Trip nº 2 -->
+          <div class="travel-list__group">
+            <h2 class="travel-list__region">Asia</h2>
+
+            <div class="travel-list__cards">
+              <article class="travel-card">
+                <div class="travel-card__image-wrapper">
+                  <img class="travel-card__image" src="./assets/img/marruecos.png" alt="Viaje Marruecos">
+                  <p class="travel-card__circuits">Quads</p>
+                </div>
+
+                <div class="travel-card__description">
+                  <h3 class="travel-card__destination">
+                    Marruecos, África <span class="travel-card__duration">9 días</span>
+                  </h3>
+                  <h4 class="travel-card__subtitle">Descubre Bangkok con Iberojet</h4>
+                </div>
+
+                <div class="travel-card__actions">
+                  <div class="travel-card__details-wrapper">
+                    <button class="travel-card__details" aria-label="Ver desglose de precios">Ver desglose</button>
+                    <p class="travel-card__price">
+                      From <span class="travel-card__price--detail">248,00 €</span>
+                    </p>
+                  </div>
+                  <button class="travel-card__book" aria-label="Reservar viaje">Reservar</button>
+                </div>
+              </article>
+
+              <article class="travel-card">
+                <div class="travel-card__image-wrapper">
+                  <img class="travel-card__image" src="./assets/img/marruecos-2.png" alt="Viaje Marruecos">
+                  <p class="travel-card__circuits">Quads</p>
+                </div>
+
+                <div class="travel-card__description">
+                  <h3 class="travel-card__destination">
+                    Marruecos, África <span class="travel-card__duration">9 días</span>
+                  </h3>
+                  <h4 class="travel-card__subtitle">Descubre Bangkok con Iberojet</h4>
+                </div>
+
+                <div class="travel-card__actions">
+                  <div class="travel-card__details-wrapper">
+                    <button class="travel-card__details" aria-label="Ver desglose de precios">Ver desglose</button>
+                    <p class="travel-card__price">
+                      From <span class="travel-card__price--detail">248,00 €</span>
+                    </p>
+                  </div>
+                  <button class="travel-card__book" aria-label="Reservar viaje">Reservar</button>
+                </div>
+              </article>
+
+              <article class="travel-card">
+                <div class="travel-card__image-wrapper">
+                  <img class="travel-card__image" src="./assets/img/marruecos-3.png" alt="Viaje Marruecos">
+                  <p class="travel-card__circuits">Quads</p>
+                </div>
+
+                <div class="travel-card__description">
+                  <h3 class="travel-card__destination">
+                    Marruecos, África <span class="travel-card__duration">9 días</span>
+                  </h3>
+                  <h4 class="travel-card__subtitle">Descubre Bangkok con Iberojet</h4>
+                </div>
+
+                <div class="travel-card__actions">
+                  <div class="travel-card__details-wrapper">
+                    <button class="travel-card__details" aria-label="Ver desglose de precios">Ver desglose</button>
+                    <p class="travel-card__price">
+                      From <span class="travel-card__price--detail">248,00 €</span>
+                    </p>
+                  </div>
+                  <button class="travel-card__book" aria-label="Reservar viaje">Reservar</button>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site__footer" role="contentinfo">
+    <div class="site__footer-logo">
+      <img src="./assets/img/logo_footer.svg" alt="Logo de Waveless">
+    </div>
+    <p class="site__footer-copyright">
+      @2024 Waveless - Todos los derechos reservados.
+    </p>
+  </footer>
+
+  <!-- Prices detail -->
+  <div class="price-detail">
+    <div class="price-detail__header">
+      <h2 class="price-detail__title">Desglose de precios</h2>
+      <span class="popup__cerrar" aria-label="Cerrar">&times;</span>
+    </div>
+
+    <div class="price-detail__info">
+      <p class="price-detail__location">Marruecos, África <span class="price-detail__duration">9 días</span></p>
+    </div>
+
+    <ul class="price-detail__items-list">
+      <li class="price-detail__item">
+          <span class="price-detail__label">Precio antes de impuestos</span>
+          <span class="price-detail__value">1.124,00 €</span>
+      </li>
+      <li class="price-detail__item">
+          <span class="price-detail__label">Impuesto</span>
+          <span class="price-detail__value">4,43 €</span>
+      </li>
+      <li class="price-detail__item">
+          <span class="price-detail__label price-detail__label--placeholder">Lorem ipsum</span>
+          <span class="price-detail__value">150,42 €</span>
+      </li>
+    </ul>
+
+    <hr class="price-detail__separator">
+
+    <div class="price-detail__final-price">
+      <span class="price-detail__label price-detail__label--final">Precio final</span>
+      <span class="price-detail__value price-detail__value--final">2.455,00 €</span>
+    </div>
+  </div>
+
+  <!-- JS files -->
+  <script src="./src/js/carousel.js"></script>
+  <script src="./src/js/prices-detail.js"></script>
+  <script src="./src/js/filters.js"></script>
+  <script src="./src/js/menu.js"></script>
+</body>
+</html>

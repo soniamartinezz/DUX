@@ -1,0 +1,260 @@
+@media (min-width: 530px) and (max-width: 1024px) {
+   .site {
+    &__main {
+      .main-info {
+        .content {
+          .sidebar {
+            margin: 0;
+            min-width: 296px;
+            max-width: 296px;
+            height: 100vh;
+            display: none;
+
+            &.active {
+              height: 100%;
+              display: block;
+              position: absolute;
+              top: 0;
+              left: 0;
+              box-shadow: 4px 4px 8px 0px #00000033;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+/* Tablet Small */
+@media (min-width: 530px) {
+  .site {
+    &__header,
+    &__main,
+    &__footer {
+      &.hide {
+        display: block;
+      }
+    }
+
+    &__main {
+      .main-info {
+        padding: 0 35px;
+         position: relative;
+
+        .content {
+          .travel-list {
+            padding: 0;
+            
+            &__group {
+              flex-direction: column;
+
+              .travel-card {
+                &__details {
+                  position: relative;
+                }
+
+              }
+            }
+
+            &__cards {
+              display: flex;
+              flex-direction: row;
+              flex-wrap: wrap;
+              gap: 16px;
+
+              .travel-card {
+                flex: 0 0 calc(33.333% - 16px);
+
+                &__actions {
+                  flex-direction: row;
+                  align-items: flex-end;
+                  justify-content: space-between;
+
+                  .travel-card__details-wrapper {
+                    flex-direction: column;
+                    align-items: flex-start;
+                    height: auto;
+                    margin: 0;
+
+                    .travel-card__details {
+                      order: 1;
+                      font-size: 12px;
+                    }
+
+                    .travel-card__price {
+                      &--detail {
+                        font-size: 18px;
+                      }
+                    }
+                  }
+
+                  .travel-card__book {
+                    padding: 8px 24px;
+                    width: auto;
+                  }
+                }
+              }
+            }
+          }
+
+          .sidebar {
+            .filters {
+              border-radius: 0;
+              height: 100%;
+
+              &__title {
+                text-align: left;
+              }
+            }
+          } 
+        }   
+      }
+
+      .carousel {
+        &__more {
+          bottom: 26%;
+        }
+
+        .carousel__pending {
+          top: 78%;
+
+          &--line {
+            left: 20%;
+            top: -74%;
+          }
+
+          &--circle {
+            left: 25%;
+            bottom: 242%;
+          }
+        }
+      }
+    }
+  }
+
+  .price-detail {
+    &.show {
+      max-width: 500px;
+      min-width: 400px;
+      height: 304px;
+      max-height: 400px;
+      border-radius: 24px;
+      box-shadow: 0px 4px 8px 0px #00000033;
+    }
+
+    &__header {
+      border-top-right-radius: 24px;
+      border-top-left-radius: 24px;
+      padding: 16px 24px;
+    }
+
+    &__info {
+      padding: 24px 16px;
+    }
+
+    &__items-list {
+      padding: 0 24px;
+    }
+
+    &__final-price {
+      padding: 20px 24px;
+    }
+
+    &__separator {
+      margin: 24px 0 0 0;
+    }
+  } 
+}
+
+/* Tablet Large */
+@media (min-width: 768px) {
+  .site {
+    &__header {
+      &-menu-button {
+
+        &--small {
+          display: none;
+        }
+        
+        &--large {
+          display: inline-block;
+        }
+      }
+
+      .header__menu {
+        display: inline-block;
+      }
+    }
+
+    &__main {
+      .main-info {
+        .filters-button {
+          margin-right: auto;
+        }
+      }
+
+      .carousel {
+        .carousel__pending {
+          display: none;
+        }
+      }
+    }
+  }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+  .site {
+    &__main {
+      .main-info {
+        .filters-button {
+          display: none;
+        }
+      }
+
+      .main-info {
+        .content {
+          .sidebar {
+            position: inherit;
+            display: block;
+            min-width: 264px;
+            max-width: 264px;
+            margin: 34px 24px 0 0;
+            height: auto;
+
+            &.active {
+              position: inherit;
+            }
+
+            .filters {
+              border-radius: 24px;
+              height: auto;
+
+              &__title {
+                text-align: center;
+              }
+
+              &__close {
+                &::after {
+                  display: none;
+                }
+              }
+            }
+          } 
+        }  
+      }    
+
+      .carousel {
+        .carousel__pending {
+          display: none;
+        }
+      }
+    }
+
+    &__footer {
+      &-logo {
+        justify-content: center;
+      }
+    }
+  }
+}
